@@ -230,6 +230,23 @@ html[dir=rtl] .dl-tab{border-right:1.5px solid #4F1220!important;border-left:non
 .wl input:focus,.wl select:focus{outline-color:#EBD3D8;border-color:var(--dd-bordeaux)}
 .dl-steps{background:rgba(107,26,44,.06)}
 .ddmark{filter:drop-shadow(0 2px 3px rgba(60,20,28,.18))}
+/* v4 (28/11/2026, Imen : « je veux sentir que l'image est en avant ») : effet « sort du cadre ».
+   Diva est détourée : le bas du buste est coupé par la courbe du disque, la tête dépasse au-dessus,
+   ombre qui suit sa silhouette, léger relief qui suit la souris / l'inclinaison. */
+.pop{position:relative;width:min(100%,440px);aspect-ratio:1/1.2;margin:0 auto;perspective:900px}
+.pop-disc{position:absolute;left:0;right:0;bottom:0;aspect-ratio:1;border-radius:50%;
+ background:radial-gradient(circle at 50% 38%,#FFFDF9 0%,#F6E9EC 52%,#E7C9CF 100%);
+ border:6px solid var(--dd-bordeaux);
+ box-shadow:0 0 0 10px rgba(255,253,249,.75),0 0 0 11px rgba(107,26,44,.25),0 30px 60px -18px rgba(79,18,32,.55),inset 0 -18px 40px rgba(107,26,44,.18)}
+.pop-clip{position:absolute;left:0;right:0;bottom:0;top:-12%;overflow:hidden;border-radius:0 0 50% 50% / 0 0 44.6% 44.6%;
+ transform:translate3d(var(--px,0),var(--py,0),0);transition:transform .25s ease-out}
+.pop-clip img{position:absolute;width:130%;max-width:none;height:auto;left:-15%;bottom:-1%;border-radius:0!important;background:none!important;
+ filter:drop-shadow(0 18px 18px rgba(40,10,18,.38)) drop-shadow(0 4px 6px rgba(40,10,18,.25))}
+.pop-disc{transform:translate3d(calc(var(--px,0) * -.5),calc(var(--py,0) * -.5),0);transition:transform .25s ease-out}
+.pop{animation:popin .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes popin{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
+@media (max-width:720px){.pop{width:min(78vw,300px)}}
+@media (prefers-reduced-motion:reduce){.pop{animation:none}.pop-clip,.pop-disc{transition:none}}
 </style>
 </head>
 <body>
@@ -270,7 +287,7 @@ html[dir=rtl] .dl-tab{border-right:1.5px solid #4F1220!important;border-left:non
         <span class="badge" data-t="bg3">Photos facultatives</span>
       </div>
     </div>
-    <div class="hero-img"><img src="aura-bust.webp" alt="Diva, la styliste IA de Diva Divina" width="320" height="308"></div>
+    <div class="hero-img"><div class="pop" id="pop"><span class="pop-disc" aria-hidden="true"></span><span class="pop-clip"><img src="aura-bust.webp" alt="Diva, la styliste IA de Diva Divina" width="660" height="616"></span></div></div>
   </section>
 
   <!-- AURA -->
@@ -693,6 +710,15 @@ box.addEventListener("click",function(e){var w=e.target.closest("[data-m]");if(!
  var b=e.target.closest("[data-f]");if(b){m.f=b.dataset.f;m.n=N0;draw();return}
  if(e.target.closest("[data-plus]")){m.n+=N0;draw()}});
 window.ptnDraw=draw;draw();
+})();
+</script>
+<script>
+/* v4 : relief de Diva (souris sur ordinateur, inclinaison du téléphone) */
+(function(){var p=document.getElementById('pop');if(!p||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+function set(x,y){p.style.setProperty('--px',(x*14).toFixed(1)+'px');p.style.setProperty('--py',(y*10).toFixed(1)+'px')}
+addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;var r=p.getBoundingClientRect();
+ set(Math.max(-1,Math.min(1,(e.clientX-(r.left+r.width/2))/(innerWidth/2))),Math.max(-1,Math.min(1,(e.clientY-(r.top+r.height/2))/(innerHeight/2))))},{passive:true});
+addEventListener('deviceorientation',function(e){if(e.gamma==null)return;set(Math.max(-1,Math.min(1,e.gamma/30)),Math.max(-1,Math.min(1,(e.beta-45)/30)))},{passive:true});
 })();
 </script>
 </body>
