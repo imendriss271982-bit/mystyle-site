@@ -12,7 +12,7 @@
 <link rel="canonical" href="https://www.divadivina.app/">
 <link rel="icon" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="charte.css?v=2">
+<link rel="stylesheet" href="charte.css?v=3">
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,600&family=Jost:wght@300;400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Noto+Naskh+Arabic:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -211,6 +211,25 @@ html[lang=ar] .dl-tab span{writing-mode:vertical-rl;transform:none;text-transfor
 body{font-family:var(--dd-texte)}
 .logo .my,.logo .st{color:var(--dd-noir)!important}
 .btn,.dl-tab{background:var(--dd-bouton)!important}
+/* v3 (28/11/2026, comme l'app v232–v237) : le BORDEAUX revient, plus de doré dans l'interface.
+   Logo DIVA bordeaux (DIVINA noir), tous les boutons bordeaux bombés, sur-titres, pastilles et filets en bordeaux. */
+:root{--gold:var(--dd-bordeaux);--gold-dark:var(--dd-bordeaux);--gold-deep:#4F1220;--gold-light:#EBD3D8;--wine:var(--dd-bordeaux)}
+.logo .my{color:var(--dd-bordeaux)!important}
+.btn,.dl-tab{background:var(--dd-bouton-bordeaux)!important;color:#FFF8F0!important;border:1.5px solid #4F1220!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -3px 6px rgba(40,6,14,.35),0 2px 0 #3E0C17,0 10px 22px -8px rgba(107,26,44,.55)!important}
+.btn.lite{background:var(--dd-bouton-bordeaux)!important;color:#FFF8F0!important;border:1.5px solid #4F1220!important}
+.btn.lite::before{display:block}
+html[dir=rtl] .dl-tab{border-right:1.5px solid #4F1220!important;border-left:none!important}
+.langs button{border-color:rgba(107,26,44,.3);color:var(--dd-bordeaux)}
+.langs button.on,.step,.fchips button[aria-pressed=true]{background:var(--dd-bordeaux);color:#fff;border-color:var(--dd-bordeaux)}
+.badge,.fchips button,.dl-soon{border-color:rgba(107,26,44,.25);color:var(--dd-bordeaux)}
+.card,.policy,.ptn,.ptn-mq{border-color:rgba(107,26,44,.16)}
+.ptn-fav,.ptn-fav.promo{background:var(--dd-bordeaux);color:#FFF8F0}
+.aura-box img{border-color:#EBD3D8}
+.wl input,.wl select{border-color:rgba(107,26,44,.28)}
+.wl input:focus,.wl select:focus{outline-color:#EBD3D8;border-color:var(--dd-bordeaux)}
+.dl-steps{background:rgba(107,26,44,.06)}
+.ddmark{filter:drop-shadow(0 2px 3px rgba(60,20,28,.18))}
 </style>
 </head>
 <body>
@@ -262,7 +281,7 @@ body{font-family:var(--dd-texte)}
         <span class="kicker">My Stylist</span>
         <h2 data-t="ah">Rencontre Diva</h2>
         <p class="quote" data-t="aq">« Salut, je suis ta personal stylist. Commençons notre belle aventure de la beauté. »</p>
-        <p data-t="ap">Écris à Diva comme à une amie styliste : elle lit ta question, regarde la photo que tu lui montres et te répond en quelques phrases claires. Tu peux aussi l'appeler pour lui parler de vive voix. Elle connaît tes analyses, ta garde-robe et tes goûts, se souvient de tes occasions, et parle français, anglais et arabe du Golfe.</p>
+        <p data-t="ap">Écris à Diva comme à une amie styliste : elle lit ta question, regarde la photo que tu lui montres et te répond en quelques phrases claires. Tu peux aussi l'appeler pour lui parler de vive voix. Elle connaît tes analyses, ta garde-robe et tes goûts, se souvient de tes occasions, et parle français, anglais et arabe du Golfe. Elle prend aussi de tes nouvelles : « Comment s\'est passé le mariage de ta sœur ? ». Un petit message discret, que tu peux mettre en silencieux ou couper.</p>
       </div>
     </div>
   </section>
@@ -293,9 +312,9 @@ body{font-family:var(--dd-texte)}
     <p class="lead" data-t="l2">Diva s'habille avec toi, avec les vraies pièces de ton armoire.</p>
     <div class="grid">
       <div class="card"><div class="ic">📸</div><h3 data-t="d1t">Outfit check</h3><p data-t="d1p">Dis à Diva pour quelle occasion tu t'habilles, prends ta tenue en photo : tu reçois une note, ce qui va bien et ce qu'il faut changer. Ensuite, Diva en discute avec toi.</p></div>
-      <div class="card"><div class="ic">☀️</div><h3 data-t="d2t">Que porter aujourd'hui ?</h3><p data-t="d2p">Chaque matin, Diva choisit une tenue avec tes vêtements selon la météo de ta ville et ton programme (bureau, week-end…), en évitant ce que tu as porté ces derniers jours.</p></div>
-      <div class="card"><div class="ic">🧥</div><h3 data-t="d3t">Garde-robe digitale</h3><p data-t="d3p">Ajoute tes vêtements en photo, sans limite. Diva les range par famille et par couleur, et sait ce que tu portes souvent ou jamais.</p></div>
-      <div class="card"><div class="ic">🪄</div><h3 data-t="d4t">Créer une tenue & Ma semaine</h3><p data-t="d4p">Diva crée des looks avec tes pièces pour chaque occasion. Enregistre tes tenues préférées et planifie ta semaine.</p></div>
+      <div class="card"><div class="ic">☀️</div><h3 data-t="d2t">Ta tenue du jour</h3><p data-t="d2p">Chaque matin, Diva te dit bonjour par ton prénom et te propose de préparer ta tenue. Un toucher : ta garde-robe s'ouvre et les pièces arrivent une à une, choisies selon la météo de ta ville et ton programme. Tu la portes, tu changes une seule pièce ou tu demandes une autre tenue.</p></div>
+      <div class="card"><div class="ic">🧥</div><h3 data-t="d3t">Mes pièces & mes tenues</h3><p data-t="d3p">Ta garde-robe et tes tenues réunies sous une seule icône. Photographie plusieurs vêtements d'un coup, sans limite : Diva les range par famille et par couleur, et te montre combien de tenues tu peux déjà faire. Ta garde-robe est prête en 5 minutes.</p></div>
+      <div class="card"><div class="ic">🪄</div><h3 data-t="d4t">Créer une tenue & Ma semaine</h3><p data-t="d4p">Choisis une pièce que tu aimes : Diva crée la tenue autour d'elle avec le reste de ta garde-robe, pour chaque occasion. Enregistre tes tenues préférées et planifie ta semaine.</p></div>
     </div>
   </section>
 
@@ -304,7 +323,7 @@ body{font-family:var(--dd-texte)}
     <div class="card">
       <span class="kicker" data-t="k3">Exclusif Diva Divina</span>
       <h2 data-t="s3">Ton jumeau de style</h2>
-      <p class="lead" style="margin-bottom:10px" data-t="l3">Your Style Twin est une copie numérique de ton style : ta silhouette, tes mesures, ton visage, ton teint, tes goûts, ton budget, tes occasions et chaque pièce de ta garde-robe. C'est ce qui permet à Diva de te conseiller vraiment toi, et pas une femme en général.</p>
+      <p class="lead" style="margin-bottom:10px" data-t="l3">Ton jumeau de style est une copie numérique de ton style : ta silhouette, tes mesures, ton visage, ton teint, tes goûts, ton budget, tes occasions et chaque pièce de ta garde-robe. C'est ce qui permet à Diva de te conseiller vraiment toi, et pas une femme en général.</p>
       <p class="lead" style="margin-bottom:0" data-t="l3b">L'app t'indique à quel pourcentage ton jumeau est complet et ce qu'il reste à ajouter.</p>
     </div>
   </section>
@@ -463,7 +482,7 @@ bg2:["For the whole Gulf","لكل دول الخليج"],
 bg3:["Photos optional","الصور اختيارية"],
 ah:["Meet Diva","تعرّفي على ديفا"],
 aq:["“Hi, I'm your personal stylist. Let's begin our beautiful beauty journey.”","«هلا، أنا ستايلست حقّك الشخصية. خلّينا نبدأ رحلة الجمال الحلوة.»"],
-ap:["Write to Diva like a stylist friend: she reads your question, looks at the photo you show her and answers in a few clear sentences. You can also call her to talk out loud. She knows your analyses, your wardrobe and your tastes, remembers your occasions, and speaks French, English and Gulf Arabic.","اكتبي لديفا كأنها صديقتك الستايلست: تقرا سؤالك، وتشوف الصورة اللي توريها لها، وترد عليك بجمل قصيرة وواضحة. وتقدرين بعد تتصلين فيها وتكلمينها بصوتك. تعرف نتائج تحليلك وخزانتك وذوقك، وتتذكّر مناسباتك، وتتكلم الفرنسية والإنجليزية واللهجة الخليجية."],
+ap:["Write to Diva like a stylist friend: she reads your question, looks at the photo you show her and answers in a few clear sentences. You can also call her to talk out loud. She knows your analyses, your wardrobe and your tastes, remembers your occasions, and speaks French, English and Gulf Arabic. She also checks in on you: “How was your sister's wedding?”. A small, discreet message you can silence or turn off.","اكتبي لديفا كأنها صديقتك الستايلست: تقرا سؤالك، وتشوف الصورة اللي توريها لها، وترد عليك بجمل قصيرة وواضحة. وتقدرين بعد تتصلين فيها وتكلمينها بصوتك. تعرف نتائج تحليلك وخزانتك وذوقك، وتتذكّر مناسباتك، وتتكلم الفرنسية والإنجليزية واللهجة الخليجية. وتسأل عنك بعد: «كيف كان عرس أختك؟». رسالة صغيرة وخفيفة، تقدرين تخلينها صامتة أو توقفينها."],
 k1:["Only once","مرة واحدة فقط"],
 s1:["Your style analysis in 3 steps","تحليل ستايلك في ٣ خطوات"],
 l1:["You do it once and can redo it whenever you like. The whole app then uses it to advise you.","تسوينه مرة وحدة وتقدرين تعيدينه متى ما بغيتِ، والتطبيق كله يعتمد عليه في نصايحك."],
@@ -481,15 +500,15 @@ s2:["Your everyday style","ستايلك اليومي"],
 l2:["Diva gets dressed with you, using the real pieces in your wardrobe.","ديفا تختار معك لبسك من القطع الحقيقية في خزانتك."],
 d1t:["Outfit check","تقييم الإطلالة"],
 d1p:["Tell Diva the occasion, take a photo of your outfit: you get a score, what works and what to change. Then Diva talks it over with you.","قولي لديفا وين رايحة، وصوّري لبسك: تحصلين على تقييم، وش الحلو فيه ووش تغيّرين. وبعدها ديفا تتناقش معك."],
-d2t:["What to wear today?","وش ألبس اليوم؟"],
-d2p:["Every morning, Diva picks an outfit from your clothes based on your city's weather and your plans (office, weekend…), avoiding what you've worn in the last few days.","كل صباح، ديفا تختار لك إطلالة من ملابسك حسب طقس مدينتك وبرنامجك (دوام، ويكند…)، وتتجنب اللي لبستيه الأيام اللي طافت."],
-d3t:["Digital wardrobe","خزانة رقمية"],
-d3p:["Add your clothes with a photo, with no limit. Diva sorts them by type and colour, and knows what you wear often or never.","أضيفي ملابسك بالصور بدون حد. ديفا ترتبها حسب النوع واللون، وتعرف وش تلبسين كثير ووش ما تلبسينه أبداً."],
+d2t:["Your outfit of the day","لبسك اليوم"],
+d2p:["Every morning, Diva greets you by name and offers to prepare your outfit. One tap: your wardrobe opens and the pieces arrive one by one, chosen for your city's weather and your plans. Wear it, change just one piece, or ask for another outfit.","كل صباح، ديفا تقول لك صباحك حلو باسمك وتسألك إذا تبين تنسّق لك لبسك. بلمسة وحدة تنفتح خزانتك وتوصل القطع وحدة وحدة، مختارة حسب طقس مدينتك وبرنامجك. تلبسينها، أو تغيّرين قطعة وحدة بس، أو تطلبين إطلالة ثانية."],
+d3t:["My pieces & my outfits","قطعي وإطلالاتي"],
+d3p:["Your wardrobe and your outfits together under one icon. Photograph several clothes at once, with no limit: Diva sorts them by type and colour and shows you how many outfits you can already make. Your wardrobe is ready in 5 minutes.","خزانتك وإطلالاتك في أيقونة وحدة. صوّري أكثر من قطعة مرة وحدة وبدون حد: ديفا ترتبها حسب النوع واللون وتوريك كم إطلالة تقدرين تسوين من الحين. خزانتك تكون جاهزة في ٥ دقايق."],
 d4t:["Create an outfit & My week","سوّي إطلالة و«أسبوعي»"],
-d4p:["Diva creates looks with your pieces for every occasion. Save your favourite outfits and plan your week.","ديفا تنسّق إطلالات من قطعك لكل مناسبة. احفظي إطلالاتك المفضلة ونظّمي أسبوعك."],
+d4p:["Pick a piece you love: Diva builds the outfit around it with the rest of your wardrobe, for every occasion. Save your favourite outfits and plan your week.","اختاري قطعة تحبينها: ديفا تنسّق الإطلالة حولها من باقي خزانتك، لكل مناسبة. احفظي إطلالاتك المفضلة ونظّمي أسبوعك."],
 k3:["Only on Diva Divina","حصرياً في Diva Divina"],
-s3:["Your Style Twin","توأم الستايل"],
-l3:["Your Style Twin is a digital copy of your style: your silhouette, measurements, face, skin tone, tastes, budget, occasions and every piece in your wardrobe. That's what lets Diva advise you, not women in general.","توأم الستايل نسخة رقمية من ستايلك: قوامك، مقاساتك، وجهك، بشرتك، ذوقك، ميزانيتك، مناسباتك، وكل قطعة في خزانتك. وهذا اللي يخلّي ديفا تنصحك أنتِ بالذات، مو أي وحدة."],
+s3:["My Style Twin","توأم ستايلي"],
+l3:["My Style Twin is a digital copy of your style: your silhouette, measurements, face, skin tone, tastes, budget, occasions and every piece in your wardrobe. That's what lets Diva advise you, not women in general.","توأم ستايلي نسخة رقمية من ستايلك: قوامك، مقاساتك، وجهك، بشرتك، ذوقك، ميزانيتك، مناسباتك، وكل قطعة في خزانتك. وهذا اللي يخلّي ديفا تنصحك أنتِ بالذات، مو أي وحدة."],
 l3b:["The app shows you how complete your twin is and what's left to add.","التطبيق يوريك نسبة اكتمال توأمك ووش باقي تضيفين."],
 k4:["Buy better","تسوّقي أذكى"],
 s4:["Smart shopping","التسوق الذكي"],
